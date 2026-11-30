@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AgeLimit from "./components/AgeLimit";
 import Category from "./components/Catagory";
+import Comments from "./components/Comments";
 import Description from "./components/Descip";
 import Doors from "./components/Doors";
 import EventDetImage from "./components/EventDetImage";
@@ -103,6 +104,8 @@ export default async function EventDetailsPage({
             <LineUp lineup={event.lineup} />
 
             <Schedule schedule={event.schedule} />
+
+            <Comments eventId={id} />
           </aside>
         </div>
       </div>
