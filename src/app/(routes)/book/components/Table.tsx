@@ -1,106 +1,124 @@
+"use client";
 
+import type { UseFormRegisterReturn } from "react-hook-form";
 import type { TableData } from "./tables";
 
 type Side = "top" | "bottom" | "left" | "right";
 
-const CHAIR_SIZE = 36;
-const CHAIR_GAP = 12;
-const TABLE_GAP = 10;
+// ---------- One chair ----------
+// A dark square with a lighter strip on the "back" side.
+function Chair({ side, selected }: { side: Side; selected: boolean }) {
+  const isSideChair = side === "left" || side === "right";
 
-function Chair({ side }: { side: Side }) {
-  const vertical = side === "left" || side === "right";
-
-  const backrestClasses = {
-    top: "top-0 left-0 h-[8px] w-full",
-    bottom: "bottom-0 left-0 h-[8px] w-full",
-    left: "left-0 top-0 h-full w-[8px]",
-    right: "right-0 top-0 h-full w-[8px]",
-  };
+  const backrest = {
+    top: "top-0 left-0 h-1 w-full",
+    bottom: "bottom-0 left-0 h-1 w-full",
+    left: "left-0 top-0 h-full w-1",
+    right: "right-0 top-0 h-full w-1",
+  }[side];
 
   return (
     <div
-      className="relative shrink-0 bg-[#202020]"
-      style={{
-        width: vertical ? 40 : CHAIR_SIZE,
-        height: vertical ? CHAIR_SIZE : 40,
-      }}
+      className={`relative shrink-0 transition-colors ${
+        selected ? "bg-white/60" : "bg-[#202020]"
+      } ${isSideChair ? "h-9 w-10" : "h-10 w-9"}`}
     >
       <div
-        className={`absolute bg-[#383838] ${backrestClasses[side]}`}
+        className={`absolute transition-colors ${backrest} ${
+          selected ? "bg-white" : "bg-[#383838]"
+        }`}
       />
     </div>
   );
 }
 
+// ---------- A row (or column) of chairs ----------
+function Chairs({
+  side,
+  count = 0,
+  selected,
+}: {
+  side: Side;
+  count?: number;
+  selected: boolean;
+}) {
+  const vertical = side === "left" || side === "right";
+  return (
+    <div className={`flex gap-3 ${vertical ? "flex-col" : "flex-row"}`}>
+      {Array.from({ length: count }, (_, i) => (
+        <Chair key={i} side={side} selected={selected} />
+      ))}
+    </div>
+  );
+}
+
+// ---------- The table ----------
+type Props = {
+  table: TableData;
+  selected: boolean; // is it ticked right now?
+  reserved?: boolean; // already booked, can't be picked
+  registration: UseFormRegisterReturn; // comes from register("tables", ...)
+};
+
 export default function Table({
   table,
-}: {
-  table: TableData;
-}) {
-  const renderChairs = (side: Side) => {
-    const count = table.chairs[side] ?? 0;
-
-    return Array.from({ length: count }, (_, i) => (
-      <Chair key={`${side}-${i}`} side={side} />
-    ));
-  };
+  selected,
+  reserved = false,
+  registration,
+}: Props) {
+  const { top, bottom, left, right } = table.chairs;
 
   return (
-    <div
-      className="relative shrink-0"
-      style={{
-        width: table.width,
-        height: table.height,
-      }}
+    // The <label> makes the whole picture clickable.
+    <label
+      className={`inline-block ${
+        reserved ? "cursor-not-allowed opacity-30" : "cursor-pointer"
+      }`}
     >
-      {/* Table */}
-      <div className="flex h-full w-full items-center justify-center bg-[#18181b] text-3xl font-bold text-white">
-        {table.id}
-      </div>
+      {/* Real checkbox: hidden visually, but keyboard + screen reader friendly.
+          `peer` lets the sibling below react to keyboard focus. */}
+      <input
+        type="checkbox"
+        value={table.id}
+        disabled={reserved}
+        className="peer sr-only"
+        aria-label={`Table ${table.id}${reserved ? " (reserved)" : ""}`}
+        {...registration}
+      />
 
-      {/* Top chairs */}
+      {/* 3x3 grid. The middle column is as wide as the widest chair row,
+          so the table grows to fit its chairs automatically. */}
       <div
-        className="absolute bottom-full left-1/2 flex -translate-x-1/2"
+        className="inline-grid items-center justify-items-center gap-2.5 p-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-white"
         style={{
-          gap: CHAIR_GAP,
-          marginBottom: TABLE_GAP,
+          gridTemplateAreas: `". top ." "left table right" ". bottom ."`,
         }}
       >
-        {renderChairs("top")}
-      </div>
+        <div style={{ gridArea: "top" }}>
+          <Chairs side="top" count={top} selected={selected} />
+        </div>
 
-      {/* Bottom chairs */}
-      <div
-        className="absolute top-full left-1/2 flex -translate-x-1/2"
-        style={{
-          gap: CHAIR_GAP,
-          marginTop: TABLE_GAP,
-        }}
-      >
-        {renderChairs("bottom")}
-      </div>
+        <div style={{ gridArea: "left" }}>
+          <Chairs side="left" count={left} selected={selected} />
+        </div>
 
-      {/* Left chairs */}
-      <div
-        className="absolute right-full top-1/2 flex -translate-y-1/2 flex-col"
-        style={{
-          gap: CHAIR_GAP,
-          marginRight: TABLE_GAP,
-        }}
-      >
-        {renderChairs("left")}
-      </div>
+        <div
+          style={{ gridArea: "table" }}
+          className={`flex h-14 min-w-16 items-center justify-center self-stretch justify-self-stretch text-3xl font-bold transition-colors ${
+            selected ? "bg-white text-black" : "bg-[#18181b] text-white"
+          }`}
+        >
+          {table.id}
+        </div>
 
-      {/* Right chairs */}
-      <div
-        className="absolute left-full top-1/2 flex -translate-y-1/2 flex-col"
-        style={{
-          gap: CHAIR_GAP,
-          marginLeft: TABLE_GAP,
-        }}
-      >
-        {renderChairs("right")}
+        <div style={{ gridArea: "right" }}>
+          <Chairs side="right" count={right} selected={selected} />
+        </div>
+
+        <div style={{ gridArea: "bottom" }}>
+          <Chairs side="bottom" count={bottom} selected={selected} />
+        </div>
       </div>
-    </div>
+    </label>
   );
 }

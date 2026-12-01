@@ -3,6 +3,7 @@
 export default function Hero() {
   return (
     <section className="flex items-center justify-center gap-4">
+
       <button
         type="button"
         aria-label="View Events"
