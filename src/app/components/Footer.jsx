@@ -27,11 +27,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-16 text-center lg:text-left">
           <div>
             <div className="mb-10 lg:mb-6">
-              <h2 className="text-2xl font-bold tracking-wider">
-                NIGHT<span className="text-pink-600">CLUB</span>
-              </h2>
-
-              <p className="text-[8px] tracking-[0.4em]">HAVE A GOOD TIME</p>
+            <img src="/Logo_main (1).svg" alt="Night Club Logo" className="h-8 w-auto sm:h-10 md:h-12 mx-auto lg:mx-0" />
             </div>
 
             <div className="mb-6">
