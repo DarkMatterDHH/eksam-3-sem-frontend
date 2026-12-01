@@ -13,7 +13,6 @@ export default function Header() {
         md:px-12 md:py-10
       "
     >
-      {/* Top-left pink corner */}
       <div
         aria-hidden="true"
         className="
@@ -24,21 +23,12 @@ export default function Header() {
         "
       />
 
-      {/* Logo */}
       <div className="relative z-10">
-        <h1 className="text-2xl font-bold tracking-wide text-white sm:text-3xl md:text-4xl">
-          NIGHT<span className="text-[#ff2670]">CLUB</span>
-        </h1>
-
-        <p className="mt-1 text-[9px] tracking-[0.25em] text-white sm:text-xs sm:tracking-[0.35em] md:text-sm md:tracking-[0.4em]">
-          HAVE A GOOD TIME
-        </p>
+      <img src="/Logo_main (1).svg" alt="Night Club Logo" className="h-8 w-auto sm:h-10 md:h-12" />
       </div>
 
-      {/* Burger */}
       <BurgerMenu />
 
-      {/* Bottom-right pink corner */}
       <div
         aria-hidden="true"
         className="
