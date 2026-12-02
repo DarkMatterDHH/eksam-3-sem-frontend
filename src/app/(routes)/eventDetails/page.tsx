@@ -12,6 +12,7 @@ import Place from "./components/Place";
 import Price from "./components/Price";
 import Schedule from "./components/Schedule";
 import Start from "./components/Start";
+import AddComment from "./components/AddComment";
 
 type Event = {
   title?: string;
@@ -46,10 +47,9 @@ export default async function EventDetailsPage({
 
   const apiUrl =
     process.env.NEXT_PUBLIC_API_URL ?? "https://eksam-3-sem.onrender.com";
-  const response = await fetch(
-    `${apiUrl}/events/${encodeURIComponent(id)}`,
-    { cache: "no-store" },
-  );
+  const response = await fetch(`${apiUrl}/events/${encodeURIComponent(id)}`, {
+    cache: "no-store",
+  });
 
   if (response.status === 404) {
     notFound();
@@ -75,7 +75,7 @@ export default async function EventDetailsPage({
           Back to events
         </Link>
 
-        <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.5fr)_minmax(18rem,1fr)]">
+        <div className="flex flex-col gap-6">
           <section
             aria-label="Event image"
             className="relative min-h-64 overflow-hidden bg-[#111] sm:min-h-96"
@@ -86,8 +86,8 @@ export default async function EventDetailsPage({
             />
           </section>
 
-          <aside className="flex flex-col gap-6 bg-[#111] p-6 sm:p-8">
-            <section aria-label="Event information">
+          <section className="grid grid-cols-1 gap-6 bg-[#111] p-6 md:grid-cols-2 sm:p-8">
+            <div aria-label="Event information">
               <Name name={event.title ?? "Untitled event"} />
               <div className="mt-4 space-y-3 text-sm text-gray-300">
                 <Start date={event.date} />
@@ -97,16 +97,22 @@ export default async function EventDetailsPage({
                 <AgeLimit ageLimit={event.ageLimit} />
                 <Price price={event.price} />
               </div>
-            </section>
+            </div>
 
             <Description description={event.description} />
 
             <LineUp lineup={event.lineup} />
 
             <Schedule schedule={event.schedule} />
+          </section>
 
+          <section className="bg-[#111] p-6 sm:p-8">
             <Comments eventId={id} />
-          </aside>
+          </section>
+
+          <section className="bg-[#111] p-6 sm:p-8">
+            <AddComment eventId={id} />
+          </section>
         </div>
       </div>
     </main>
