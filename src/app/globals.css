@@ -39,3 +39,38 @@ body {
   transform-origin: top center;
   animation: flip-in 0.9s ease-out both;
 }
+
+.track-player .rhap_container {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.track-player .rhap_header {
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.track-player .rhap_time,
+.track-player .rhap_main-controls-button,
+.track-player .rhap_volume-button,
+.track-player .rhap_repeat-button {
+  color: #fff;
+  font-size: 12px;
+}
+.track-player .rhap_main-controls-button:hover,
+.track-player .rhap_volume-button:hover {
+  color: #ff2670;
+}
+.track-player .rhap_progress-bar,
+.track-player .rhap_volume-bar {
+  background: #3a3a3a;
+}
+.track-player .rhap_progress-filled,
+.track-player .rhap_volume-filled {
+  background: #ff2670;
+}
+.track-player .rhap_progress-indicator,
+.track-player .rhap_volume-indicator {
+  background: #fff;
+}

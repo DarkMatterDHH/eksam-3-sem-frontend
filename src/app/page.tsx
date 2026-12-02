@@ -1,3 +1,5 @@
+import MusicPlayer from "./components/MusicPlayer";
+
 export default async function Home() {
   const eventsRes = await fetch("https://eksam-3-sem.onrender.com/events");
   const events = await eventsRes.json();
@@ -221,7 +223,6 @@ export default async function Home() {
         <h2 className="text-center text-lg tracking-widest">
           NIGHT CLUB GALLERY
         </h2>
-
         <div className="mx-auto mb-10 mt-3 h-[2px] w-64 max-w-full bg-gradient-to-r from-transparent via-[#ff2670] to-transparent" />
 
         <style>{`
@@ -330,11 +331,7 @@ export default async function Home() {
         ))}
       </section>
 
-      <section className="bg-black py-16">
-        <h2 className="text-center text-lg tracking-widest">
-          NIGHT CLUB TRACK
-        </h2>
-      </section>
+    <MusicPlayer />
 
       <section className="mx-auto w-4/5 max-w-6xl py-16">
         <h2 className="text-center text-lg tracking-widest">LATEST VIDEO</h2>

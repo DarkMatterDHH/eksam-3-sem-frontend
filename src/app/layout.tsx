@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Layout from "./components/Layout";
 import "./globals.css";
+import MusicPlayer from "./components/MusicPlayer";
 import { usePathname } from "next/dist/client/components/navigation";
 
 const geistSans = Geist({
