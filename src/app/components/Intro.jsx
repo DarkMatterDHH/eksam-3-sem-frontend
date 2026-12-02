@@ -1,39 +1,43 @@
 "use client";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import Hero from "./Hero";
 
 export default function Intro() {
-  const [loading, setLoading] = useState(true);
+  const [phase, setPhase] = useState("loading"); // loading → fading → done
 
   useEffect(() => {
-    // Minimum time so the gif doesn't just flash by
-    const minTime = new Promise((resolve) => setTimeout(resolve, 2000));
+    const timers = [];
 
-    // Wait for images/fonts to finish loading
+    const minTime = new Promise((resolve) =>
+      timers.push(setTimeout(resolve, 2000))
+    );
     const pageLoaded = new Promise((resolve) => {
       if (document.readyState === "complete") resolve();
       else window.addEventListener("load", () => resolve(), { once: true });
     });
 
-    Promise.all([minTime, pageLoaded]).then(() => setLoading(false));
+    Promise.all([minTime, pageLoaded]).then(() => {
+      setPhase("fading");
+      timers.push(setTimeout(() => setPhase("done"), 700));
+    });
+
+    return () => timers.forEach(clearTimeout);
   }, []);
 
   return (
-    <AnimatePresence mode="wait">
-      {loading ? (
-        <motion.div
-          key="loader"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: "easeInOut" }}
+    <>
+      {phase !== "loading" && <Hero />}
+
+      {phase !== "done" && (
+        <div
+          className={`fixed inset-0 z-50 flex items-center justify-center bg-black ${
+            phase === "fading" ? "pointer-events-none opacity-0" : "opacity-100"
+          }`}
+          style={{ transition: "opacity 600ms ease-in-out" }}
         >
-          <img src="/madbars (1).gif" alt="Loading" className="w-32 h-32" />
-        </motion.div>
-      ) : (
-        <Hero key="hero" />
+          <img src="/madbars (1).gif" alt="Loading" className="h-32 w-32" />
+        </div>
       )}
-    </AnimatePresence>
+    </>
   );
 }
