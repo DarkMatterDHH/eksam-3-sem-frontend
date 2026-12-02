@@ -68,7 +68,7 @@ export default async function EventsPage({
       <h1 className="mb-8 text-center text-sm font-bold uppercase tracking-[0.25em] text-white">
         Events
       </h1>
-      <section className="mx-auto max-w-[760px] space-y-8">
+      <section className="mx-auto max-w-6xl space-y-8">
         {events.length > 0 ? (
           events.map((event, index) => (
             <EventCard
@@ -88,7 +88,7 @@ export default async function EventsPage({
       {totalPages > 1 && (
         <nav
           aria-label="Event pages"
-          className="mx-auto mt-10 flex max-w-[760px] items-center justify-center gap-1 text-xs"
+          className="mx-auto mt-10 flex max-w-6xl items-center justify-center gap-1 text-xs"
         >
           {page > 1 && (
             <Link
