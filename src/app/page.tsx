@@ -338,37 +338,6 @@ export default async function Home() {
 
       <section className="mx-auto w-4/5 max-w-6xl py-16">
         <h2 className="text-center text-lg tracking-widest">LATEST VIDEO</h2>
-
-        <div className="mx-auto mb-10 mt-3 h-[2px] w-64 max-w-full bg-gradient-to-r from-transparent via-[#ff2670] to-transparent" />
-
-        <div className="relative">
-          <video
-            poster="https://eksam-3-sem.onrender.com/file-bucket/gallery12_big.jpg"
-            className="aspect-[12/5] w-full object-cover"
-          />
-
-          <div className="pointer-events-none absolute left-0 top-0 h-12 w-12 bg-[#ff2670] [clip-path:polygon(0_0,100%_0,0_100%)]" />
-
-          <div className="pointer-events-none absolute bottom-0 right-0 h-12 w-12 bg-[#ff2670] [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
-        </div>
-
-        <div className="mt-6 flex justify-center gap-3">
-          <button
-            type="button"
-            aria-label="Previous video"
-            className="h-9 w-9 cursor-pointer border border-gray-500 transition-colors duration-300 hover:border-[#ff2670] hover:text-[#ff2670]"
-          >
-            ‹
-          </button>
-
-          <button
-            type="button"
-            aria-label="Next video"
-            className="h-9 w-9 cursor-pointer border border-gray-500 transition-colors duration-300 hover:border-[#ff2670] hover:text-[#ff2670]"
-          >
-            ›
-          </button>
-        </div>
       </section>
 
       <section className="bg-black px-6 py-16 text-center">
