@@ -26,20 +26,42 @@ export default async function EventsPage({
     Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const apiUrl =
     process.env.NEXT_PUBLIC_API_URL ?? "https://eksam-3-sem.onrender.com";
-  const response = await fetch(`${apiUrl}/events`);
+  const perPage = 3;
+  const fetchEvents = (page: number) => {
+    const url = new URL(`${apiUrl}/events`);
+    url.searchParams.set("_page", String(page));
+    url.searchParams.set("_limit", String(perPage));
+    return fetch(url);
+  };
+  let response = await fetchEvents(requestedPageNumber);
 
   if (!response.ok) {
     throw new Error("Kunne ikke hente events.");
+  }
+
+  const totalCountHeader = response.headers.get("X-Total-Count");
+  const totalCount = Number(totalCountHeader);
+  if (
+    totalCountHeader === null ||
+    !Number.isInteger(totalCount) ||
+    totalCount < 0
+  ) {
+    throw new Error("Kunne ikke hente det samlede antal events.");
+  }
+
+  const totalPages = Math.max(1, Math.ceil(totalCount / perPage));
+  const page = Math.min(requestedPageNumber, totalPages);
+  if (page !== requestedPageNumber) {
+    response = await fetchEvents(page);
+    if (!response.ok) {
+      throw new Error("Kunne ikke hente events.");
+    }
   }
 
   const payload = await response.json();
   const events: Event[] = Array.isArray(payload)
     ? payload
     : (payload.events ?? []);
-  const perPage = 3;
-  const totalPages = Math.max(1, Math.ceil(events.length / perPage));
-  const page = Math.min(requestedPageNumber, totalPages);
-  const visibleEvents = events.slice((page - 1) * perPage, page * perPage);
 
   return (
     <main className="min-h-screen bg-[#0b0b0f] px-5 py-12 sm:px-8 md:px-12">
@@ -47,8 +69,8 @@ export default async function EventsPage({
         Events
       </h1>
       <section className="mx-auto max-w-[760px] space-y-8">
-        {visibleEvents.length > 0 ? (
-          visibleEvents.map((event, index) => (
+        {events.length > 0 ? (
+          events.map((event, index) => (
             <EventCard
               key={event._id ?? event.id ?? index}
               event={event}
