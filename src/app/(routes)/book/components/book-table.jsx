@@ -4,14 +4,12 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { tables } from "./tables";
 
-// Works whether NEXT_PUBLIC_API_URL is the base URL or ends in /reservations.
 const API_BASE = (
   process.env.NEXT_PUBLIC_API_URL ?? "https://eksam-3-sem.onrender.com"
 ).replace(/\/reservations\/?$/, "");
 const RESERVATIONS_URL = `${API_BASE}/reservations`;
 const HEALTH_URL = `${API_BASE}/health`;
 
-// Tables that are already booked. Later: load these from your API for the chosen night.
 const RESERVED_TABLES = [];
 
 const fieldStyles = `
@@ -32,11 +30,6 @@ function FieldError({ error }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Table picker: Chair -> Chairs -> Table -> TablePicker               */
-/* ------------------------------------------------------------------ */
-
-// One chair: a dark square with a lighter strip on the "back" side.
 function Chair({ side, selected }) {
   const isSideChair = side === "left" || side === "right";
 
@@ -62,7 +55,6 @@ function Chair({ side, selected }) {
   );
 }
 
-// A row (top/bottom) or column (left/right) of chairs.
 function Chairs({ side, count = 0, selected }) {
   const vertical = side === "left" || side === "right";
   return (
@@ -74,18 +66,15 @@ function Chairs({ side, count = 0, selected }) {
   );
 }
 
-// One table with its chairs. Works as a checkbox.
 function Table({ table, selected, reserved = false, registration }) {
   const { top, bottom, left, right } = table.chairs;
 
   return (
-    // The <label> makes the whole picture clickable.
     <label
       className={`inline-block ${
         reserved ? "cursor-not-allowed opacity-30" : "cursor-pointer"
       }`}
     >
-      {/* Real checkbox: hidden visually, but keyboard and screen reader friendly. */}
       <input
         type="checkbox"
         value={table.id}
@@ -95,8 +84,6 @@ function Table({ table, selected, reserved = false, registration }) {
         {...registration}
       />
 
-      {/* 3x3 grid: the middle column is as wide as the widest chair row,
-          so the table grows to fit its chairs. */}
       <div
         className="inline-grid items-center justify-items-center gap-2.5 p-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-white"
         style={{
@@ -132,7 +119,6 @@ function Table({ table, selected, reserved = false, registration }) {
   );
 }
 
-// All tables, plus the "Selected: ..." line and the error message.
 function TablePicker({ register, selectedIds, reservedIds = [] }) {
   return (
     <fieldset>
@@ -145,8 +131,6 @@ function TablePicker({ register, selectedIds, reservedIds = [] }) {
               table={table}
               selected={selectedIds.includes(String(table.id))}
               reserved={reservedIds.includes(table.id)}
-              // Every table registers under the SAME name, "tables".
-              // React Hook Form then returns an array of the ticked values.
               registration={register("tables", {
                 validate: (value) =>
                   value.length > 0 || "Choose at least one table",
@@ -165,15 +149,6 @@ function TablePicker({ register, selectedIds, reservedIds = [] }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* The booking page                                                    */
-/* ------------------------------------------------------------------ */
-
-/* ------------------------------------------------------------------ */
-/* API error handling                                                  */
-/* ------------------------------------------------------------------ */
-
-// API field name -> form field name
 const FIELD_MAP = {
   name: "name",
   email: "email",
@@ -185,15 +160,11 @@ const FIELD_MAP = {
   comment: "comment",
 };
 
-// Reads the error body from a failed response without crashing on non-JSON.
-// Accepts { error: { code, message, details } } or { code, message, details }.
 async function readApiError(response) {
   let body = null;
   try {
     body = await response.json();
-  } catch {
-    // body wasn't JSON (e.g. an HTML error page from a proxy)
-  }
+  } catch {}
   const err = body?.error ?? body ?? {};
   return {
     status: response.status,
@@ -203,7 +174,6 @@ async function readApiError(response) {
   };
 }
 
-// Turns the API's error into something a guest can act on.
 function friendlyMessage({ status, code, message }) {
   if (code === "VALIDATION_ERROR" || status === 400) {
     return message || "Some details look wrong. Check the form and try again.";
@@ -225,8 +195,6 @@ function friendlyMessage({ status, code, message }) {
   return message || "Couldn't complete your reservation. Try again.";
 }
 
-// If the API says which fields are wrong, show the message under those fields.
-// Handles [{ field, message }] and { field: "message" } shapes.
 function applyFieldErrors(details, setError) {
   if (!details) return;
   const list = Array.isArray(details)
@@ -264,8 +232,7 @@ export default function BookTable() {
 
   const selectedIds = watch("tables");
 
-  // Ping /health on load. This also wakes a sleeping server (Render's free tier).
-  const [apiStatus, setApiStatus] = useState("checking"); // "checking" | "ok" | "down"
+  const [apiStatus, setApiStatus] = useState("checking");
 
   useEffect(() => {
     let cancelled = false;
@@ -287,7 +254,6 @@ export default function BookTable() {
   const onSubmit = async (data) => {
     clearErrors("root");
 
-    // Give up after 30s so the button doesn't stay on "Reserving..." forever.
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
 
@@ -299,7 +265,7 @@ export default function BookTable() {
         body: JSON.stringify({
           name: data.name.trim(),
           email: data.email.trim(),
-          tables: data.tables.map(Number), // your API needs to accept an array
+          tables: data.tables.map(Number),
           guests: data.guests,
           date: new Date(data.night).toISOString(),
           phone: data.phone.trim(),
@@ -316,7 +282,6 @@ export default function BookTable() {
 
       reset();
     } catch (error) {
-      // fetch only throws when no response arrived at all
       setError("root", {
         message:
           error.name === "AbortError"
@@ -368,7 +333,6 @@ export default function BookTable() {
         </p>
       )}
 
-      {/* One <form> wraps both the picker and the fields. */}
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="mx-auto max-w-[1600px] px-4 py-10">
           <TablePicker
@@ -520,7 +484,27 @@ export default function BookTable() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex w-[108px] items-center justify-center border-y border-white py-2.5 text-sm uppercase text-white transition-colors hover:bg-white hover:text-black disabled:opacity-50 md:w-40"
+                className="
+      relative flex w-28 cursor-pointer items-center justify-center
+      overflow-hidden py-2.5
+      text-[11px] font-medium uppercase tracking-wide text-white
+      transition-colors duration-300
+      enabled:hover:text-[#ff2670] disabled:opacity-50
+
+      before:absolute before:inset-x-0 before:top-0 before:h-px
+      before:bg-[linear-gradient(to_right,white_50%,#ff2670_50%)]
+      before:bg-[length:200%_100%]
+      before:bg-left before:transition-[background-position]
+      before:duration-300 enabled:hover:before:bg-right
+
+      after:absolute after:inset-x-0 after:bottom-0 after:h-px
+      after:bg-[linear-gradient(to_left,white_50%,#ff2670_50%)]
+      after:bg-[length:200%_100%]
+      after:bg-right after:transition-[background-position]
+      after:duration-300 enabled:hover:after:bg-left
+
+      md:w-40 md:py-3 md:text-sm
+    "
               >
                 {isSubmitting ? "Reserving..." : "Reserve"}
               </button>

@@ -116,7 +116,27 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex w-28 flex-col items-center border-y border-white py-2.5 text-[11px] font-medium uppercase tracking-wide transition-colors duration-200 hover:bg-white hover:text-black disabled:opacity-50 md:w-40 md:py-3 md:text-sm"
+              className="
+      relative flex w-28 cursor-pointer items-center justify-center
+      overflow-hidden py-2.5
+      text-[11px] font-medium uppercase tracking-wide text-white
+      transition-colors duration-300
+      enabled:hover:text-[#ff2670] disabled:opacity-50
+
+      before:absolute before:inset-x-0 before:top-0 before:h-px
+      before:bg-[linear-gradient(to_right,white_50%,#ff2670_50%)]
+      before:bg-[length:200%_100%]
+      before:bg-left before:transition-[background-position]
+      before:duration-300 enabled:hover:before:bg-right
+
+      after:absolute after:inset-x-0 after:bottom-0 after:h-px
+      after:bg-[linear-gradient(to_left,white_50%,#ff2670_50%)]
+      after:bg-[length:200%_100%]
+      after:bg-right after:transition-[background-position]
+      after:duration-300 enabled:hover:after:bg-left
+
+      md:w-40 md:py-3 md:text-sm
+    "
             >
               {isSubmitting ? "Sending..." : "Send"}
             </button>
