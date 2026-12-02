@@ -22,14 +22,26 @@ export default function ContactForm() {
     md:px-4 md:py-3 md:text-sm
   `;
 
-  const onSubmit = async (data) => {
-    const res = await fetch("/api/contact", {
+  const API_BASE = "https://eksam-3-sem.onrender.com";
+
+const onSubmit = async (data) => {
+  try {
+    const res = await fetch(`${API_BASE}/contact_messages`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
+      body: JSON.stringify({
+        name: data.firstName.trim(),
+        email: data.email.trim(),
+        content: data.comment.trim(),
+        date: new Date().toISOString(),
+      }),
     });
-    if (res.ok) reset();
-  };
+    if (!res.ok) throw new Error();
+    reset();
+  } catch {
+    setError("root", { message: "Couldn't send your message. Try again." });
+  }
+};
 
   return (
     <section className="min-h-screen bg-black text-white">
@@ -56,8 +68,12 @@ export default function ContactForm() {
               aria-label="First name"
               aria-invalid={!!errors.firstName}
               {...register("firstName", {
-                required: "First name is required",
+                required: "Name is required",
                 minLength: { value: 2, message: "Min length is 2" },
+                pattern: {
+                  value: /^[\p{L}\s'-]+$/u,
+                  message: "Only letters, spaces and hyphens",
+                },
               })}
             />
             {errors.firstName && (
