@@ -1,11 +1,13 @@
 "use client";
-
+import { animate } from "motion"
 import Link from "next/link";
+
 export default function Hero() {
   return (
     <section
       className="relative isolate flex min-h-[500px] flex-col 
-                        items-center justify-center gap-4 overflow-hidden"
+                        items-center justify-center gap-4 overflow-hidden
+                        "
     >
       <img
         src="/header_bg_2 (1).jpg"
@@ -59,10 +61,11 @@ export default function Hero() {
         <Link
           href="/book"
           className="px-5 py-3 text-sm font-bold tracking-wide
-               text-white bg-linear-to-r
-               from-[#F72A78] to-[#B822B5]
-               transition-all duration-300
-               hover:brightness-125"
+             text-white bg-linear-to-r
+             from-[#F72A78] to-[#B822B5]
+             hover:from-[#B822B5]
+             transition-[--tw-gradient-from,--tw-gradient-to]
+             duration-700 ease-in-out"
         >
           Book Table
         </Link>

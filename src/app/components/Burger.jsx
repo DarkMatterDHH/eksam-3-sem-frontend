@@ -1,43 +1,150 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState, useRef, useEffect } from "react";
+
+const links = [
+  { href: "/", label: "HOME" },
+  { href: "/events", label: "EVENTS" },
+  { href: "/book", label: "BOOK TABLE" },
+  { href: "/contact", label: "CONTACT US" },
+];
 
 export default function BurgerMenu() {
-  const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const navRef = useRef(null);
 
-  const links = [
-    { href: "/", label: "HOME" },
-    { href: "/events", label: "EVENTS" },
-    { href: "/book", label: "BOOK TABLE" },
-    { href: "/contact", label: "CONTACT US" },
-  ];
+  const [isOpen, setIsOpen] = useState(false);
+  const [hoveredLink, setHoveredLink] = useState(null);
+  const [focusedLink, setFocusedLink] = useState(null);
+
+  const [indicator, setIndicator] = useState({
+    left: 0,
+    opacity: 0,
+  });
+
+  useEffect(() => {
+    const nav = navRef.current;
+
+    if (!nav) return;
+
+    const updateIndicator = () => {
+      const target = hoveredLink ?? focusedLink ?? pathname;
+
+      const element = Array.from(
+        nav.querySelectorAll("[data-href]")
+      ).find((element) => element.dataset.href === target);
+
+      if (!element || element.offsetWidth === 0) {
+        setIndicator((prev) => ({
+          ...prev,
+          opacity: 0,
+        }));
+
+        return;
+      }
+
+      setIndicator({
+        left: element.offsetLeft + element.offsetWidth / 2 - 14,
+        opacity: 1,
+      });
+    };
+
+    updateIndicator();
+
+    const observer = new ResizeObserver(updateIndicator);
+
+    observer.observe(nav);
+
+    nav.querySelectorAll("a").forEach((link) => {
+      observer.observe(link);
+    });
+
+    return () => observer.disconnect();
+  }, [hoveredLink, focusedLink, pathname]);
 
   return (
     <>
       <nav
+        ref={navRef}
         aria-label="Desktopnavigation"
-        className="hidden items-center gap-7 md:flex"
+        onMouseLeave={() => setHoveredLink(null)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setFocusedLink(null);
+          }
+        }}
+        className="relative hidden items-center gap-7 md:flex"
       >
-        {links.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className={`relative pb-3 text-[13px] font-semibold transition-colors duration-300 hover:text-[#ff2670] ${
-              pathname === link.href ? "text-[#ff2670]" : "text-white"
-            }`}
-          >
-            {link.label}
+        {links.map((link) => {
+          const isActive = pathname === link.href;
 
-            <span
-              className={`absolute bottom-0 left-1/2 h-[3px] -translate-x-1/2 bg-[#ff2670] transition-all duration-300 ${
-                pathname === link.href ? "w-7 opacity-100" : "w-0 opacity-0"
-              }`}
-            />
-          </Link>
-        ))}
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              data-href={link.href}
+              onMouseEnter={() => setHoveredLink(link.href)}
+              onFocus={(event) => {
+                setFocusedLink(
+                  event.currentTarget.matches(":focus-visible")
+                    ? link.href
+                    : null
+                );
+              }}
+              aria-current={isActive ? "page" : undefined}
+              className="group relative pb-3 text-[13px] font-semibold"
+            >
+              <span className="relative block h-[1.25em] overflow-hidden whitespace-nowrap leading-[1.25]">
+
+                <span
+                  className={`
+                    block transition-transform duration-300
+                    ease-[cubic-bezier(0.76,0,0.24,1)]
+                    group-hover:-translate-y-full
+                    group-focus-visible:-translate-y-full
+                    motion-reduce:transition-none
+                    ${isActive ? "text-[#ff2670]" : "text-white"}
+                  `}
+                >
+                  {link.label}
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="
+                    absolute left-0 top-full
+                    whitespace-nowrap text-[#ff2670]
+                    transition-transform duration-300
+                    ease-[cubic-bezier(0.76,0,0.24,1)]
+                    group-hover:-translate-y-full
+                    group-focus-visible:-translate-y-full
+                    motion-reduce:transition-none
+                  "
+                >
+                  {link.label}
+                </span>
+              </span>
+            </Link>
+          );
+        })}
+
+        <span
+          aria-hidden="true"
+          className="
+            pointer-events-none absolute bottom-0 left-0
+            h-[3px] w-[28px] bg-[#ff2670]
+            transition-[transform,opacity]
+            duration-[350ms]
+            ease-[cubic-bezier(0.76,0,0.24,1)]
+            motion-reduce:transition-none
+          "
+          style={{
+            transform: `translateX(${indicator.left}px)`,
+            opacity: indicator.opacity,
+          }}
+        />
       </nav>
 
       <button
@@ -74,16 +181,34 @@ export default function BurgerMenu() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className={`relative pb-2 text-2xl font-bold transition-colors duration-300 hover:text-[#ff2670] ${
-                  pathname === link.href ? "text-[#ff2670]" : "text-white"
-                }`}
+                aria-current={
+                  pathname === link.href ? "page" : undefined
+                }
+                className={`
+                  relative pb-2 text-2xl font-bold
+                  transition-colors duration-300
+                  hover:text-[#ff2670]
+                  ${
+                    pathname === link.href
+                      ? "text-[#ff2670]"
+                      : "text-white"
+                  }
+                `}
               >
                 {link.label}
 
                 <span
-                  className={`absolute bottom-0 left-1/2 h-[3px] -translate-x-1/2 bg-[#ff2670] transition-all duration-300 ${
-                    pathname === link.href ? "w-7 opacity-100" : "w-0 opacity-0"
-                  }`}
+                  aria-hidden="true"
+                  className={`
+                    absolute bottom-0 left-1/2
+                    h-[3px] -translate-x-1/2
+                    bg-[#ff2670] transition-all duration-300
+                    ${
+                      pathname === link.href
+                        ? "w-7 opacity-100"
+                        : "w-0 opacity-0"
+                    }
+                  `}
                 />
               </Link>
             ))}
