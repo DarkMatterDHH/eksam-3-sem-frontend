@@ -254,6 +254,17 @@ export default function BookTable() {
   const onSubmit = async (data) => {
     clearErrors("root");
 
+    const selected = Array.isArray(data.tables) ? data.tables : [data.tables];
+    const tableNumber = Number(selected[0]);
+
+    console.log("FORM DATA:", data);
+    console.log("TABLE NUMBER:", tableNumber);
+
+    if (!Number.isInteger(tableNumber) || tableNumber < 1) {
+      setError("tables", { message: "Choose a valid table" });
+      return;
+    }
+
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
 
@@ -265,8 +276,8 @@ export default function BookTable() {
         body: JSON.stringify({
           name: data.name.trim(),
           email: data.email.trim(),
-          tables: data.tables.map(Number),
-          guests: data.guests,
+          table: String(data.tables[0]),
+          guests: String(data.guests),
           date: new Date(data.night).toISOString(),
           phone: data.phone.trim(),
           comment: data.comment.trim(),
@@ -358,6 +369,10 @@ export default function BookTable() {
                 {...register("name", {
                   required: "Name is required",
                   minLength: { value: 2, message: "Min length is 2" },
+                  pattern: {
+                    value: /^[\p{L}\s'-]+$/u,
+                    message: "Only letters, spaces and hyphens",
+                  },
                 })}
               />
               <FieldError error={errors.name} />
@@ -406,6 +421,9 @@ export default function BookTable() {
                 aria-invalid={!!errors.guests}
                 {...register("guests", {
                   required: "Number of guests is required",
+                  valueAsNumber: true,
+                  validate: (v) =>
+                    Number.isInteger(v) || "Must be a whole number",
                   min: { value: 1, message: "At least 1 guest" },
                   max: { value: 76, message: "Max 76 guests" },
                 })}
@@ -466,7 +484,9 @@ export default function BookTable() {
                 className={`${fieldStyles} h-[220px] resize-y md:h-[300px]`}
                 placeholder="Your Comment"
                 aria-label="Your comment"
-                {...register("comment")}
+                {...register("comment", {
+                  maxLength: { value: 500, message: "Max 500 characters" },
+                })}
               />
             </div>
 
