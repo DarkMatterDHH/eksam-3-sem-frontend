@@ -1,25 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 export default function ContactForm() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    comment: "",
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting, isSubmitSuccessful },
+  } = useForm({
+    mode: "onTouched",
+    defaultValues: { firstName: "", email: "", comment: "" },
   });
-
-  const handleChange = (e) => {
-    setForm((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(form);
-  };
 
   const fieldStyles = `
     w-full border border-white/40 bg-transparent
@@ -30,8 +22,17 @@ export default function ContactForm() {
     md:px-4 md:py-3 md:text-sm
   `;
 
+  const onSubmit = async (data) => {
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (res.ok) reset();
+  };
+
   return (
-    <section className="min-h-screen bg-#000 text-white">
+    <section className="min-h-screen bg-black text-white">
       <div
         className="relative flex h-11 items-center justify-center bg-cover bg-center md:h-28"
         style={{ backgroundImage: "url('/Rectangle%2031.svg')" }}
@@ -41,57 +42,83 @@ export default function ContactForm() {
         </h1>
       </div>
 
-      <div className="mx-auto w-full max-w-58px px-2.5 pt-6 pb-8 sm:max-w-md sm:px-5 md:max-w-2xl md:pt-14 md:pb-20">
+      <div className="mx-auto w-full max-w-full px-2.5 pt-6 pb-8 sm:max-w-md sm:px-5 md:max-w-2xl md:pt-14 md:pb-20">
         <form
-          onSubmit={handleSubmit}
-          className="flex flex-col gap-2.5 md:gap-5"
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          className="flex flex-col gap-4"
         >
-          <input
-            type="text"
-            name="name"
-            aria-label="Your Name"
-            placeholder="Your Name"
-            value={form.name}
-            onChange={handleChange}
-            required
-            className={fieldStyles}
-          />
+          <div>
+            <input
+              className={fieldStyles}
+              placeholder="First Name"
+              autoComplete="given-name"
+              aria-label="First name"
+              aria-invalid={!!errors.firstName}
+              {...register("firstName", {
+                required: "First name is required",
+                minLength: { value: 2, message: "Min length is 2" },
+              })}
+            />
+            {errors.firstName && (
+              <p role="alert" className="mt-1 text-xs text-red-400">
+                {errors.firstName.message}
+              </p>
+            )}
+          </div>
 
-          <input
-            type="email"
-            name="email"
-            aria-label="Your Email"
-            placeholder="Your Email"
-            value={form.email}
-            onChange={handleChange}
-            required
-            className={fieldStyles}
-          />
+          <div>
+            <input
+              type="email"
+              className={fieldStyles}
+              placeholder="Email"
+              autoComplete="email"
+              aria-label="Email"
+              aria-invalid={!!errors.email}
+              {...register("email", {
+                required: "Email is required",
+                pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid email" },
+              })}
+            />
+            {errors.email && (
+              <p role="alert" className="mt-1 text-xs text-red-400">
+                {errors.email.message}
+              </p>
+            )}
+          </div>
 
-          <textarea
-            name="comment"
-            aria-label="Your Comment"
-            placeholder="Your Comment"
-            value={form.comment}
-            onChange={handleChange}
-            required
-            className={`${fieldStyles} h-[220px] resize-y md:h-[300px]`}
-          />
+          <div>
+            <textarea
+              rows={5}
+              className={fieldStyles}
+              placeholder="Comment here"
+              aria-label="Comment"
+              aria-invalid={!!errors.comment}
+              {...register("comment", {
+                required: "Comment is required",
+                minLength: { value: 2, message: "Min length is 2" },
+              })}
+            />
+            {errors.comment && (
+              <p role="alert" className="mt-1 text-xs text-red-400">
+                {errors.comment.message}
+              </p>
+            )}
+          </div>
+
+          {isSubmitSuccessful && (
+            <p role="status" className="text-sm text-green-400">
+              Thanks, your message has been sent.
+            </p>
+          )}
 
           <div className="flex justify-end">
             <button
               type="submit"
-              className="
-                flex w-[108px] flex-col items-center
-                border-y border-white
-                py-2.5 text-[11px] font-medium
-                uppercase tracking-wide
-                transition-colors duration-200
-                hover:bg-white hover:text-black
-                md:w-40 md:py-3 md:text-sm
-              "
+              disabled={isSubmitting}
+              className="flex w-28 flex-col items-center border-y border-white py-2.5 text-[11px] font-medium uppercase tracking-wide transition-colors duration-200 hover:bg-white hover:text-black disabled:opacity-50 md:w-40 md:py-3 md:text-sm"
             >
-              Send
+              {isSubmitting ? "Sending..." : "Send"}
             </button>
           </div>
         </form>
