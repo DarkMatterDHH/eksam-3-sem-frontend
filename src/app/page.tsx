@@ -34,7 +34,18 @@ export default async function Home() {
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#101010] p-4 text-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
               <div className="absolute left-0 top-0 h-12 w-12 bg-[#ff2670] [clip-path:polygon(0_0,100%_0,0_100%)]" />
 
-              <span className="mb-4 text-3xl text-[#ff2670]">Mangler logo</span>
+              <svg
+                viewBox="0 0 24 24"
+                className="h-10 w-10 text-[#ff2670]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="12" cy="5" r="2" fill="currentColor" />
+                <path d="M5 3L12 10L19 3M12 10L11 15L16 22M11 15L8 22" />
+              </svg>
 
               <h3 className="mb-3 text-lg">NIGHT CLUB</h3>
 
@@ -59,7 +70,19 @@ export default async function Home() {
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#101010] p-4 text-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
               <div className="absolute left-0 top-0 h-12 w-12 bg-[#ff2670] [clip-path:polygon(0_0,100%_0,0_100%)]" />
 
-              <span className="mb-4 text-3xl text-[#ff2670]">Mangler logo</span>
+              <svg
+                viewBox="0 0 24 24"
+                className="h-10 w-10 text-[#ff2670]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 17a9 9 0 0 1 18 0H3Z" />
+                <path d="M2 20H22M12 5V8" />
+                <circle cx="12" cy="4" r="1" />
+              </svg>
 
               <h3 className="mb-3 text-lg">RESTAURANT</h3>
 
@@ -84,7 +107,19 @@ export default async function Home() {
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#101010] p-4 text-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
               <div className="absolute left-0 top-0 h-12 w-12 bg-[#ff2670] [clip-path:polygon(0_0,100%_0,0_100%)]" />
 
-              <span className="mb-4 text-3xl text-[#ff2670]">Mangler logo</span>
+              <svg
+                viewBox="0 0 24 24"
+                className="h-10 w-10 text-[#ff2670]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 17a9 9 0 0 1 18 0H3Z" />
+                <path d="M2 20H22M12 5V8" />
+                <circle cx="12" cy="4" r="1" />
+              </svg>
 
               <h3 className="mb-3 text-lg">BAR</h3>
 
