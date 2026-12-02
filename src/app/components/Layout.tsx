@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Header from "./Header";
-import Hero from "./Hero";
+import Intro from "./Intro";
 import Footer from "./Footer";
 
 export default function LayoutContent({
@@ -15,7 +15,7 @@ export default function LayoutContent({
 
   return (
     <>
-      {isHome && <Hero />}
+      {isHome && <Intro />}
       <Header />
       {children}
       <Footer />

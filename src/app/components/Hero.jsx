@@ -1,13 +1,19 @@
 "use client";
-import { animate } from "motion"
+import { motion } from "motion/react";
 import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section
+   
+    <motion.section
       className="relative isolate flex min-h-[500px] flex-col 
                         items-center justify-center gap-4 overflow-hidden
                         "
+      style={{ transformPerspective: 1200, transformOrigin: "top center" }}
+      initial={{ opacity: 0, rotateX: -90 }}
+      animate={{ opacity: 1,rotateX: 0 }}
+      transition={{ duration: 0.8, ease: "easeInOut" }}
+    
     >
       <img
         src="/header_bg_2 (1).jpg"
@@ -70,6 +76,6 @@ export default function Hero() {
           Book Table
         </Link>
       </div>
-    </section>
+    </motion.section>
   );
 }
