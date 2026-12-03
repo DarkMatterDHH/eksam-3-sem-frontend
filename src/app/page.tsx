@@ -9,14 +9,7 @@ export default async function Home() {
   const galleryRes = await fetch("https://eksam-3-sem.onrender.com/gallery");
   const gallery = await galleryRes.json();
 
-  const testimonialsRes = await fetch(
-    "https://eksam-3-sem.onrender.com/testimonials",
-  );
-  const testimonials = await testimonialsRes.json();
-
   const featuredEvents = events.slice(0, 6);
-
-  const testimonial = testimonials[0];
 
   return (
     <main className="bg-[#080808] text-white">

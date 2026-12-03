@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { tables } from "./tables";
+import Table from "./Table";
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_API_URL ?? "https://eksam-3-sem.onrender.com"
@@ -55,69 +56,6 @@ function Chair({ side, selected }) {
   );
 }
 
-function Chairs({ side, count = 0, selected }) {
-  const vertical = side === "left" || side === "right";
-  return (
-    <div className={`flex gap-3 ${vertical ? "flex-col" : "flex-row"}`}>
-      {Array.from({ length: count }, (_, i) => (
-        <Chair key={i} side={side} selected={selected} />
-      ))}
-    </div>
-  );
-}
-
-function Table({ table, selected, reserved = false, registration }) {
-  const { top, bottom, left, right } = table.chairs;
-
-  return (
-    <label
-      className={`inline-block ${
-        reserved ? "cursor-not-allowed opacity-30" : "cursor-pointer"
-      }`}
-    >
-      <input
-        type="checkbox"
-        value={table.id}
-        disabled={reserved}
-        className="peer sr-only"
-        aria-label={`Table ${table.id}${reserved ? " (reserved)" : ""}`}
-        {...registration}
-      />
-
-      <div
-        className="inline-grid items-center justify-items-center gap-2.5 p-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-white"
-        style={{
-          gridTemplateAreas: `". top ." "left table right" ". bottom ."`,
-        }}
-      >
-        <div style={{ gridArea: "top" }}>
-          <Chairs side="top" count={top} selected={selected} />
-        </div>
-
-        <div style={{ gridArea: "left" }}>
-          <Chairs side="left" count={left} selected={selected} />
-        </div>
-
-        <div
-          style={{ gridArea: "table" }}
-          className={`flex h-14 min-w-16 items-center justify-center self-stretch justify-self-stretch text-3xl font-bold transition-colors ${
-            selected ? "bg-white text-black" : "bg-[#18181b] text-white"
-          }`}
-        >
-          {table.id}
-        </div>
-
-        <div style={{ gridArea: "right" }}>
-          <Chairs side="right" count={right} selected={selected} />
-        </div>
-
-        <div style={{ gridArea: "bottom" }}>
-          <Chairs side="bottom" count={bottom} selected={selected} />
-        </div>
-      </div>
-    </label>
-  );
-}
 
 function TablePicker({ register, selectedIds, reservedIds = [] }) {
   return (
