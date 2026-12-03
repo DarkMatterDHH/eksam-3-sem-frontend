@@ -31,32 +31,6 @@ function FieldError({ error }) {
   );
 }
 
-function Chair({ side, selected }) {
-  const isSideChair = side === "left" || side === "right";
-
-  const backrest = {
-    top: "top-0 left-0 h-1 w-full",
-    bottom: "bottom-0 left-0 h-1 w-full",
-    left: "left-0 top-0 h-full w-1",
-    right: "right-0 top-0 h-full w-1",
-  }[side];
-
-  return (
-    <div
-      className={`relative shrink-0 transition-colors ${
-        selected ? "bg-white/60" : "bg-[#202020]"
-      } ${isSideChair ? "h-9 w-10" : "h-10 w-9"}`}
-    >
-      <div
-        className={`absolute transition-colors ${backrest} ${
-          selected ? "bg-white" : "bg-[#383838]"
-        }`}
-      />
-    </div>
-  );
-}
-
-
 function TablePicker({ register, selectedIds, reservedIds = [] }) {
   return (
     <fieldset>
