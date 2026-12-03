@@ -52,7 +52,26 @@ export default function EventCard({ event, index, apiUrl }) {
         {eventId && (
           <Link
             href={`/eventDetails?id=${encodeURIComponent(eventId)}`}
-            className="mt-6 self-end border border-white/40 px-4 py-2 text-[9px] font-bold uppercase tracking-wider text-white transition-colors hover:border-[#ff2670] hover:text-[#ff2670]"
+            className="
+      relative mt-auto flex w-28 cursor-pointer items-center justify-center self-end
+      overflow-hidden py-2.5
+      text-[11px] font-medium uppercase tracking-wide text-white
+      transition-colors duration-300
+      hover:text-[#ff2670]
+
+      before:absolute before:inset-x-0 before:top-0 before:h-px
+      before:bg-[linear-gradient(to_right,white_50%,#ff2670_50%)]
+      before:bg-[length:200%_100%]
+      before:bg-left before:transition-[background-position]
+      before:duration-300 hover:before:bg-right
+
+      after:absolute after:inset-x-0 after:bottom-0 after:h-px
+      after:bg-[linear-gradient(to_left,white_50%,#ff2670_50%)]
+      after:bg-[length:200%_100%]
+      after:bg-right after:transition-[background-position]
+      after:duration-300 hover:after:bg-left
+
+      md:w-40 md:py-3 md:text-sm"
           >
             Read more
           </Link>

@@ -1,4 +1,4 @@
- "use client";
+"use client";
 
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -55,9 +55,7 @@ export default function AddComment({ eventId }: { eventId: string }) {
     } catch (error) {
       setError("root", {
         message:
-          error instanceof Error
-            ? error.message
-            : "Could not add the comment.",
+          error instanceof Error ? error.message : "Could not add the comment.",
       });
     }
   };
@@ -84,10 +82,17 @@ export default function AddComment({ eventId }: { eventId: string }) {
               className="w-full border border-white/40 bg-transparent px-3 py-2.5 text-[11px] text-white placeholder:text-white/90 outline-none transition-colors focus:border-white"
               {...register("name", {
                 required: "Name is required",
-                minLength: { value: 2, message: "Name must be at least 2 characters" },
-                maxLength: { value: 50, message: "Name must be 50 characters or fewer" },
+                minLength: {
+                  value: 2,
+                  message: "Name must be at least 2 characters",
+                },
+                maxLength: {
+                  value: 50,
+                  message: "Name must be 50 characters or fewer",
+                },
                 validate: (value) =>
-                  value.trim().length >= 2 || "Name must be at least 2 characters",
+                  value.trim().length >= 2 ||
+                  "Name must be at least 2 characters",
               })}
             />
             {errors.name && (
@@ -132,10 +137,17 @@ export default function AddComment({ eventId }: { eventId: string }) {
             className="w-full resize-y border border-white/40 bg-transparent px-3 py-3 text-[11px] text-white placeholder:text-white/90 outline-none transition-colors focus:border-white"
             {...register("content", {
               required: "Comment is required",
-              minLength: { value: 3, message: "Comment must be at least 3 characters" },
-              maxLength: { value: 1000, message: "Comment must be 1000 characters or fewer" },
+              minLength: {
+                value: 3,
+                message: "Comment must be at least 3 characters",
+              },
+              maxLength: {
+                value: 1000,
+                message: "Comment must be 1000 characters or fewer",
+              },
               validate: (value) =>
-                value.trim().length >= 3 || "Comment must be at least 3 characters",
+                value.trim().length >= 3 ||
+                "Comment must be at least 3 characters",
             })}
           />
           {errors.content && (
@@ -155,7 +167,26 @@ export default function AddComment({ eventId }: { eventId: string }) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex min-w-27 flex-col items-center border-y border-white py-2.5 text-[11px] font-medium uppercase tracking-wide transition-colors duration-200 hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
+            className="
+                relative mt-auto flex w-28 cursor-pointer items-center justify-center self-end
+                overflow-hidden py-2.5
+                text-[11px] font-medium uppercase tracking-wide text-white
+                transition-colors duration-300
+                hover:text-[#ff2670]
+
+                before:absolute before:inset-x-0 before:top-0 before:h-px
+                before:bg-[linear-gradient(to_right,white_50%,#ff2670_50%)]
+                before:bg-[length:200%_100%]
+                before:bg-left before:transition-[background-position]
+                before:duration-300 hover:before:bg-right
+
+                after:absolute after:inset-x-0 after:bottom-0 after:h-px
+                after:bg-[linear-gradient(to_left,white_50%,#ff2670_50%)]
+                after:bg-[length:200%_100%]
+                after:bg-right after:transition-[background-position]
+                after:duration-300 hover:after:bg-left
+
+                md:w-40 md:py-3 md:text-sm"
           >
             {isSubmitting ? "Submitting..." : "Submit"}
           </button>
