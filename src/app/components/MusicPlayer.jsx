@@ -40,34 +40,44 @@ const tracks = [
 export default function MusicPlayer() {
   const playerRef = useRef(null);
 
-  const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [shuffle, setShuffle] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [shuffleEnabled, setShuffleEnabled] = useState(false);
 
-  const track = tracks[active];
+  const track = tracks[activeIndex];
 
   function next() {
-    setActive((current) =>
-      shuffle
-        ? (current + 1 + Math.floor(Math.random() * (tracks.length - 1))) %
-          tracks.length
-        : (current + 1) % tracks.length
-    );
+    if (shuffleEnabled) {
+      const otherTracks = tracks.filter((item) => item.id !== track.id);
+
+      if (otherTracks.length === 0) return;
+
+      const randomIndex = Math.floor(Math.random() * otherTracks.length);
+      const randomTrack = otherTracks[randomIndex];
+
+      setActiveIndex(tracks.indexOf(randomTrack));
+    } else if (activeIndex === tracks.length - 1) {
+      setActiveIndex(0);
+    } else {
+      setActiveIndex(activeIndex + 1);
+    }
   }
 
   function previous() {
-    setActive(
-      (current) => (current - 1 + tracks.length) % tracks.length
-    );
+    if (activeIndex === 0) {
+      setActiveIndex(tracks.length - 1);
+    } else {
+      setActiveIndex(activeIndex - 1);
+    }
   }
 
   function selectTrack(index) {
-    if (index !== active) {
-      setActive(index);
+    if (index !== activeIndex) {
+      setActiveIndex(index);
       return;
     }
 
-    const audio = playerRef.current?.audio.current;
+    const audio = playerRef.current?.audio?.current;
 
     if (!audio) return;
 
@@ -82,12 +92,11 @@ export default function MusicPlayer() {
     <section className="bg-[#080808] py-10 text-white md:py-16">
       <div className="mx-auto w-full max-w-6xl md:w-4/5">
         <header className="text-center">
-          <h2 className="text-center text-lg tracking-widest">
-            NIGHT CLUB TRACK
-          </h2>
+          <h2 className="text-lg tracking-widest">NIGHT CLUB TRACK</h2>
 
           <div className="mx-auto mb-6 mt-3 md:mb-10 h-[2px] w-64 max-w-full bg-gradient-to-r from-transparent via-[#ff2670] to-transparent" />
         </header>
+
         <div className="grid items-center md:grid-cols-[200px_1fr]">
           <div className="relative hidden aspect-square overflow-hidden md:block">
             <video
@@ -102,6 +111,7 @@ export default function MusicPlayer() {
 
             <div className="pointer-events-none absolute inset-0 bg-black/10" />
           </div>
+
           <div className="nightclub-audio min-w-0 px-4 pb-6 pt-2 md:px-8 md:py-6">
             <style>{`
               .nightclub-audio .rhap_container {
@@ -110,6 +120,7 @@ export default function MusicPlayer() {
                 padding: 0 !important;
                 color: white;
               }
+
               .nightclub-audio .rhap_time {
                 color: #fff !important;
                 font-size: 11px !important;
@@ -117,14 +128,20 @@ export default function MusicPlayer() {
                 white-space: nowrap;
                 flex-shrink: 0;
               }
-              .nightclub-audio .rhap_progress-container { margin: 0; }
+
+              .nightclub-audio .rhap_progress-container {
+                margin: 0;
+              }
+
               .nightclub-audio .rhap_progress-bar {
                 height: 2px !important;
                 background: #8c2448 !important;
               }
+
               .nightclub-audio .rhap_progress-filled {
                 background: #ff2670 !important;
               }
+
               .nightclub-audio .rhap_progress-indicator {
                 width: 10px !important;
                 height: 10px !important;
@@ -133,12 +150,15 @@ export default function MusicPlayer() {
                 background: white !important;
                 box-shadow: none !important;
               }
+
               .nightclub-audio .rhap_button-clear {
                 color: white !important;
               }
+
               .nightclub-audio .rhap_button-clear:hover {
                 color: #ff2670 !important;
               }
+
               .nightclub-audio .rhap_main-controls-button {
                 display: flex;
                 align-items: center;
@@ -147,18 +167,25 @@ export default function MusicPlayer() {
                 height: 28px;
                 margin: 0 3px;
               }
+
               .nightclub-audio .rhap_play-pause-button {
                 width: 36px;
                 height: 36px;
               }
+
               .nightclub-audio .rhap_volume-controls {
                 flex: 0 0 auto;
               }
-              .nightclub-audio .rhap_volume-bar-area { width: 64px; }
+
+              .nightclub-audio .rhap_volume-bar-area {
+                width: 64px;
+              }
+
               .nightclub-audio .rhap_volume-bar {
                 height: 2px !important;
                 background: #ff2670 !important;
               }
+
               .nightclub-audio .rhap_volume-indicator {
                 width: 8px !important;
                 height: 8px !important;
@@ -166,25 +193,22 @@ export default function MusicPlayer() {
                 background: white !important;
                 box-shadow: none !important;
               }
+
               .nightclub-audio .rhap_volume-button {
                 display: flex;
                 align-items: center;
                 justify-content: center;
               }
-              .nightclub-audio .rhap_controls-section {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                flex-wrap: wrap;
-                gap: 8px;
-                margin-top: 4px;
-              }
-               .nightclub-audio .rhap_main-controls { flex-shrink: 0; }
+
               .nightclub-audio .rhap_controls-section {
                 display: grid;
                 grid-template-columns: auto auto auto 1fr auto auto 1fr auto;
+                align-items: center;
+                justify-content: space-between;
                 gap: 5px;
+                margin-top: 4px;
               }
+
               @media (max-width: 767px) {
                 .nightclub-audio .rhap_controls-section {
                   grid-template-columns: 1fr auto auto auto 1fr;
@@ -197,16 +221,44 @@ export default function MusicPlayer() {
                   row-gap: 17px;
                   margin-top: 10px;
                 }
-                .nightclub-audio .rhap_current-time { grid-area: current; }
-                .nightclub-audio .rhap_total-time { grid-area: duration; }
-                .nightclub-audio .track-time-separator { grid-area: slash; }
-                .nightclub-audio .track-spacer { display: none; }
-                .nightclub-audio .rhap_main-controls { grid-area: main; justify-self: end; }
-                .nightclub-audio .track-shuffle { grid-area: shuffle; justify-self: start; }
-                .nightclub-audio .rhap_volume-controls { grid-area: volume; justify-self: center; }
-                .nightclub-audio .rhap_volume-bar-area { width: 80px; }
+
+                .nightclub-audio .rhap_current-time {
+                  grid-area: current;
+                }
+
+                .nightclub-audio .rhap_total-time {
+                  grid-area: duration;
+                }
+
+                .nightclub-audio .track-time-separator {
+                  grid-area: slash;
+                }
+
+                .nightclub-audio .track-spacer {
+                  display: none;
+                }
+
+                .nightclub-audio .rhap_main-controls {
+                  grid-area: main;
+                  justify-self: end;
+                }
+
+                .nightclub-audio .track-shuffle {
+                  grid-area: shuffle;
+                  justify-self: start;
+                }
+
+                .nightclub-audio .rhap_volume-controls {
+                  grid-area: volume;
+                  justify-self: center;
+                }
+
+                .nightclub-audio .rhap_volume-bar-area {
+                  width: 80px;
+                }
               }
             `}</style>
+
             <h3 className="mb-5 text-center text-xs font-semibold uppercase tracking-wide md:text-left">
               {track.title}
             </h3>
@@ -225,42 +277,33 @@ export default function MusicPlayer() {
               onClickNext={next}
               onClickPrevious={previous}
               onEnded={next}
-              onPlay={() => setPlaying(true)}
-              onPause={() => setPlaying(false)}
-              onError={() => setPlaying(false)}
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              onError={() => setIsPlaying(false)}
               timeFormat="mm:ss"
               defaultCurrentTime="00:00"
               defaultDuration="00:00"
-
               customIcons={{
                 play: (
                   <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-current">
-                    <Play
-                      size={15}
-                      fill="currentColor"
-                      className="ml-0.5"
-                    />
+                    <Play size={15} fill="currentColor" className="ml-0.5" />
                   </span>
                 ),
+
                 pause: (
                   <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-current">
                     <Pause size={15} fill="currentColor" />
                   </span>
                 ),
-                previous: (
-                  <SkipBack size={15} fill="currentColor" />
-                ),
-                next: (
-                  <SkipForward size={15} fill="currentColor" />
-                ),
+
+                previous: <SkipBack size={15} fill="currentColor" />,
+
+                next: <SkipForward size={15} fill="currentColor" />,
+
                 volume: <Volume2 size={19} />,
                 volumeMute: <VolumeX size={19} />,
               }}
-
-              customProgressBarSection={[
-                RHAP_UI.PROGRESS_BAR,
-              ]}
-
+              customProgressBarSection={[RHAP_UI.PROGRESS_BAR]}
               customControlsSection={[
                 RHAP_UI.CURRENT_TIME,
 
@@ -273,10 +316,7 @@ export default function MusicPlayer() {
 
                 RHAP_UI.DURATION,
 
-                <div
-                  key="spacer-start"
-                  className="track-spacer flex-1"
-                />,
+                <div key="spacer-start" className="track-spacer" />,
 
                 RHAP_UI.MAIN_CONTROLS,
 
@@ -284,10 +324,10 @@ export default function MusicPlayer() {
                   key="shuffle"
                   type="button"
                   aria-label="Toggle shuffle"
-                  aria-pressed={shuffle}
-                  onClick={() => setShuffle((value) => !value)}
+                  aria-pressed={shuffleEnabled}
+                  onClick={() => setShuffleEnabled((value) => !value)}
                   className={`track-shuffle transition-colors ${
-                    shuffle
+                    shuffleEnabled
                       ? "text-[#ff2670]"
                       : "text-white hover:text-[#ff2670]"
                   }`}
@@ -295,16 +335,14 @@ export default function MusicPlayer() {
                   <Shuffle size={16} />
                 </button>,
 
-                <div
-                  key="spacer-end"
-                  className="track-spacer flex-1"
-                />,
+                <div key="spacer-end" className="track-spacer" />,
 
                 RHAP_UI.VOLUME_CONTROLS,
               ]}
             />
           </div>
         </div>
+
         <div className="relative flex flex-wrap items-center justify-center gap-3 md:block">
           <button
             type="button"
@@ -314,18 +352,21 @@ export default function MusicPlayer() {
           >
             <ChevronLeft size={16} />
           </button>
+
           <div className="order-1 grid w-full grid-cols-1 md:grid-cols-3">
             {tracks.map((item, index) => {
-              const selected = index === active;
+              const selected = index === activeIndex;
 
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => selectTrack(index)}
-                  aria-label={`Play ${item.title}`}
+                  aria-label={`${selected && isPlaying ? "Pause" : "Play"} ${item.title}`}
                   aria-pressed={selected}
-                  className={`group relative aspect-[4/3] overflow-hidden bg-neutral-950 md:block md:aspect-video ${selected ? "block" : "hidden"}`}
+                  className={`group relative aspect-[4/3] overflow-hidden bg-neutral-950 md:block md:aspect-video ${
+                    selected ? "block" : "hidden"
+                  }`}
                 >
                   <video
                     src={item.video}
@@ -335,6 +376,7 @@ export default function MusicPlayer() {
                     playsInline
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
+
                   <div
                     className={`absolute inset-0 transition-colors ${
                       selected
@@ -342,6 +384,7 @@ export default function MusicPlayer() {
                         : "bg-black/10 group-hover:bg-black/40"
                     }`}
                   />
+
                   <div
                     className={`absolute inset-0 flex items-center justify-center transition-opacity ${
                       selected
@@ -350,7 +393,7 @@ export default function MusicPlayer() {
                     }`}
                   >
                     <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#ff2670] text-[#ff2670]">
-                      {selected && playing ? (
+                      {selected && isPlaying ? (
                         <Pause size={18} fill="currentColor" />
                       ) : (
                         <Play
@@ -361,11 +404,13 @@ export default function MusicPlayer() {
                       )}
                     </span>
                   </div>
+
                   <div className="absolute inset-x-0 bottom-0 bg-black/90 px-2 py-2 md:bg-transparent md:bg-gradient-to-t md:from-black/90 md:to-transparent md:pb-3 md:pt-8">
                     <span className="block truncate text-[9px] font-medium uppercase tracking-wider sm:text-xs">
                       {item.title}
                     </span>
                   </div>
+
                   {selected && (
                     <>
                       <span className="absolute left-0 top-0 h-7 w-7 bg-[#ff2670] [clip-path:polygon(0_0,100%_0,0_100%)]" />
@@ -377,6 +422,7 @@ export default function MusicPlayer() {
               );
             })}
           </div>
+
           <button
             type="button"
             onClick={next}
