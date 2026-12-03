@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Socials from "./Socials";
 
 export default function Footer() {
   const [images, setImages] = useState([]);
@@ -27,7 +28,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-16 text-center lg:text-left">
           <div>
             <div className="mb-10 lg:mb-6">
-            <img src="/Logo_main (1).svg" alt="Night Club Logo" className="h-8 w-auto sm:h-10 md:h-12 mx-auto lg:mx-0" />
+              <img
+                src="/Logo_main (1).svg"
+                alt="Night Club Logo"
+                className="h-8 w-auto sm:h-10 md:h-12 mx-auto lg:mx-0"
+              />
             </div>
 
             <div className="mb-6">
@@ -99,76 +104,8 @@ export default function Footer() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 items-end text-center gap-8 lg:gap-4 mt-4 lg:mt-12">
           <div className="order-1 lg:order-2">
-            <h3 className="text-xs mb-3">Stay Connected With Us</h3>
-
-            <div className="flex justify-center gap-4">
-              <a
-                href="https://www.facebook.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="w-12 h-12 flex items-center justify-center border-2 border-white hover:border-pink-600 hover:text-pink-600 transition-colors"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.378 14.192 5 15.115 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z" />
-                </svg>
-              </a>
-
-              <a
-                href="https://www.snapchat.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Snapchat"
-                className="w-12 h-12 flex items-center justify-center border-2 border-white hover:border-pink-600 hover:text-pink-600 transition-colors"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="currentColor"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M12 2c-3.5 0-6 2.7-6 6v3c-.7-.3-1.5-.7-2-.2-.5.6.1 1.2 1 1.6l2 1c-.5 2.5-2.5 4.5-5 5 1 .8 2.5 1 4 1 .5.5.5 1.5.5 1.5 2-1 3.5 0 5.5 1 2-1 3.5-2 5.5-1 0 0 0-1 .5-1.5 1.5 0 3-.2 4-1-2.5-.5-4.5-2.5-5-5l2-1c.9-.4 1.5-1 1-1.6-.5-.5-1.3-.1-2 .2V8c0-3.3-2.5-6-6-6z" />
-                </svg>
-              </a>
-
-              <a
-                href="https://www.instagram.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-12 h-12 flex items-center justify-center border-2 border-white hover:border-pink-600 hover:text-pink-600 transition-colors"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  viewBox="0 0 24 24"
-                >
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle
-                    cx="18"
-                    cy="6"
-                    r="1"
-                    fill="currentColor"
-                    stroke="none"
-                  />
-                </svg>
-              </a>
-            </div>
+            <h3 className="mb-3 text-xs">Stay Connected With Us</h3>
+            <Socials />
           </div>
 
           <div className="order-2 lg:order-1 text-gray-400 text-xs lg:text-left">
