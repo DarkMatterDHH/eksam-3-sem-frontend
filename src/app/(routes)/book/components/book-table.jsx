@@ -124,7 +124,7 @@ function TablePicker({ register, selectedIds, reservedIds = [] }) {
     <fieldset>
       <legend className="sr-only">Choose one or more tables</legend>
 
-      <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-1 gap-y-12 xl:grid-cols-5">
         {tables.map((table) => (
           <div key={table.id} className="flex items-center justify-center">
             <Table

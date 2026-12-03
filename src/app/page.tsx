@@ -334,10 +334,6 @@ export default async function Home() {
 
       <MusicPlayer />
 
-      <section className="mx-auto w-4/5 max-w-6xl py-16">
-        <h2 className="text-center text-lg tracking-widest">LATEST VIDEO</h2>
-      </section>
-
       <section className="bg-black px-6 py-16 text-center">
         <h2 className="mb-3 text-sm tracking-widest">
           WANT THE LATEST NIGHT CLUB NEWS
