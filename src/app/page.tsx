@@ -1,5 +1,4 @@
 import MusicPlayer from "./components/MusicPlayer";
-import LatestVideo from "./components/LatestVideo";
 
 export default async function Home() {
   const eventsRes = await fetch("https://eksam-3-sem.onrender.com/events");
@@ -333,7 +332,6 @@ export default async function Home() {
       </section>
 
     <MusicPlayer />
-    <LatestVideo />
 
       <section className="bg-black px-6 py-16 text-center">
         <h2 className="mb-3 text-sm tracking-widest">
