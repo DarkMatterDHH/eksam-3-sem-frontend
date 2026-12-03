@@ -1,4 +1,5 @@
 import MusicPlayer from "./components/MusicPlayer";
+import Sub from "./components/Sub";
 
 export default async function Home() {
   const eventsRes = await fetch("https://eksam-3-sem.onrender.com/events");
@@ -331,7 +332,7 @@ export default async function Home() {
         ))}
       </section>
 
-    <MusicPlayer />
+      <MusicPlayer />
 
       <section className="mx-auto w-4/5 max-w-6xl py-16">
         <h2 className="text-center text-lg tracking-widest">LATEST VIDEO</h2>
@@ -346,22 +347,7 @@ export default async function Home() {
           Subscribe to our newsletter and never miss an
           <span className="text-[#ff2670]"> Event</span>
         </p>
-
-        <div className="mx-auto flex max-w-md gap-4">
-          <input
-            type="email"
-            placeholder="Enter Your Email"
-            aria-label="Email address"
-            className="w-full min-w-0 border border-gray-500 bg-transparent p-3 text-xs"
-          />
-
-          <button
-            type="button"
-            className="border-y border-gray-500 px-5 text-xs hover:text-[#ff2670]"
-          >
-            SUBSCRIBE
-          </button>
-        </div>
+        <Sub />
       </section>
     </main>
   );
